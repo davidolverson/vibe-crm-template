@@ -35,8 +35,8 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
     errors: [] as string[],
   };
 
-  // 60s per-tenant cap so one slow QBO account can't burn the whole Vercel
-  // function budget. Timed-out syncs get logged as errors and retried next tick.
+  // Limit each tenant to one minute so a slow account cannot stall the worker.
+  // Timed-out syncs are logged and retried on the next scheduled run.
   const TENANT_TIMEOUT_MS = 60_000;
 
   for (const conn of connections) {

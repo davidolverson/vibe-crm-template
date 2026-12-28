@@ -9,8 +9,9 @@ const startedAt = Date.now();
 export async function GET() {
   const now = Date.now();
   const uptimeMs = now - startedAt;
-  const commit = process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? null;
-  const region = process.env.VERCEL_REGION ?? null;
+  const revision = process.env.SOURCE_COMMIT || process.env.COOLIFY_COMMIT_SHA || process.env.GIT_SHA;
+  const commit = revision?.slice(0, 7) ?? null;
+  const region = process.env.DEPLOY_REGION || null;
 
   const url = (process.env.DATABASE_URL || '').replace(/[&?]channel_binding=require/g, '');
   if (!url) {

@@ -28,7 +28,7 @@ export const runtime = 'nodejs';
  *    flow that /api/waitlist uses, and return a queued-state redirect URL.
  *    This keeps the founding-50 page CTAs functional today and lets the
  *    same endpoint flip on to live checkout the moment STRIPE_SECRET_KEY
- *    is pasted into Vercel.
+ *    is configured in the application environment.
  */
 
 const FOUNDING_PLAN_IDS = ['starter', 'pro', 'enterprise'] as const;

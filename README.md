@@ -90,8 +90,9 @@ Mobile app (`mobile/`): copy `mobile/.env.example` to `mobile/.env` and set `EXP
 
 ## Deploy
 
-- **Vercel**: `vercel.json` sets the build command and cron schedules for `/api/cron/*`. Set `CRON_SECRET` in the project env.
-- **Docker** (any container host): the `Dockerfile` builds a standalone Next.js image. Inject env vars at runtime and run `npx prisma migrate deploy` against your database before first start. Schedule the cron endpoints with any scheduler (`scripts/cron-runner.mjs` is a simple in-container loop).
+- **Docker**. Build the root `Dockerfile` and inject server secrets at runtime. Set the canonical `NEXT_PUBLIC_APP_URL` for the build and runtime. Review migrations and run `npx prisma migrate deploy` from the release checkout with database access.
+- **Scheduled jobs**. Use exactly one scheduler per environment. If the host already runs the authenticated GETs, leave the standalone worker disabled. Otherwise run one `node scripts/cron-runner.mjs` process from the source checkout with `NEXT_PUBLIC_APP_URL` and `CRON_SECRET` set. The web image does not start it. Verify the schedule offline with `node --test scripts/cron-runner.test.mjs`.
+- **UTC timing**. Under `/api/cron/`, `sequence-runner` runs every 15 minutes, `lead-alerts` every 30 minutes, `qbo-sync` daily at 06:00 and `financial-alerts` daily at 07:00. Each GET uses `Authorization: Bearer <CRON_SECRET>`. `social-publisher` is a stub and stays unscheduled.
 - Webhook endpoints to register: `/api/webhooks/stripe`, `/api/webhooks/postmark`, `/api/webhooks/twilio/sms`, `/api/webhooks/twilio/voice`, and the QuickBooks callback `/api/auth/quickbooks/callback`.
 
 ## Make it yours

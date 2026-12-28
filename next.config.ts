@@ -34,7 +34,7 @@ const securityHeaders = [
       `img-src 'self' data: https: blob:`,
       "font-src 'self' data:",
       // Twilio Voice SDK (WebRTC) signalling lives on eventgw.twilio.com + wss.
-      `connect-src 'self' https://*.stripe.com https://*.vercel.app https://api.anthropic.com https://eventgw.twilio.com wss://*.twilio.com ${idxVendorHosts}${extraConnectSrc}`,
+      `connect-src 'self' https://*.stripe.com https://api.anthropic.com https://eventgw.twilio.com wss://*.twilio.com ${idxVendorHosts}${extraConnectSrc}`,
       `frame-src https://*.stripe.com ${idxVendorHosts}`,
       // Clickjacking guard — supersedes X-Frame-Options on modern browsers and
       // applies even where iframe embedding would otherwise be allowed by CSP.
@@ -48,8 +48,6 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   // Coolify Docker build: produce a minimal Node server bundle in .next/standalone.
-  // Vercel ignores this flag, so leaving it on does not affect the existing
-  // Vercel deployment that stays up as fallback.
   output: 'standalone',
   // Externalize packages that have native bindings or need Node.js runtime
   serverExternalPackages: ['pg', '@prisma/adapter-pg', 'better-auth'],
@@ -80,10 +78,6 @@ const nextConfig: NextConfig = {
       {
         protocol: 'https',
         hostname: '**.stripe.com',
-      },
-      {
-        protocol: 'https',
-        hostname: '**.vercel.app',
       },
     ],
   },

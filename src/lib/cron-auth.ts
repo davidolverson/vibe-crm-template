@@ -3,10 +3,8 @@ import { NextRequest, NextResponse } from 'next/server';
 /**
  * Auth guard for /api/cron/* routes.
  *
- * Vercel's cron runner sends `Authorization: Bearer <CRON_SECRET>` where
- * CRON_SECRET is the value you configured in the Vercel project env. If the
- * header is missing or mismatched, this returns a 401 and you should return
- * that response directly from the handler.
+ * The scheduler sends Authorization: Bearer <CRON_SECRET> on each GET.
+ * Reject missing or incorrect credentials before doing any work.
  *
  * Returns `null` when the request is authorized -- the handler should proceed.
  *

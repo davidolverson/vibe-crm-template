@@ -4,8 +4,7 @@ export const dynamic = 'force-dynamic';
 import { NextRequest, NextResponse } from 'next/server';
 import { requireCronAuth } from '@/lib/cron-auth';
 
-// Scheduled daily at 08:00 UTC via vercel.json. Flushes scheduled social posts
-// whose publish time has arrived. Stub for now so Vercel crons stop 404ing.
+// Authenticated placeholder. Leave this route unscheduled until publishing is implemented.
 export async function GET(req: NextRequest): Promise<NextResponse> {
   const unauthorized = requireCronAuth(req);
   if (unauthorized) return unauthorized;
