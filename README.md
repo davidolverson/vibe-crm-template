@@ -4,9 +4,11 @@ A multi-tenant CRM and lead engine for real estate owner-operators: people who r
 
 It ships as a Next.js app with a marketing landing page, the authenticated CRM, public lead-capture sites and forms, and an optional Expo mobile companion app in `mobile/`.
 
+A slow job can still be running when the next one starts. The [scheduler](scripts/cron-runner.mjs) skips overlapping runs of the same job within one worker. The [tests](scripts/cron-runner.test.mjs) check this with a simulated request, so you can run `node --test scripts/cron-runner.test.mjs` without a database or service credentials.
+
 ## Features
 
-- **Multi-tenant workspaces** with per-tenant RBAC (Owner, Admin, Producer, Transaction Coordinator) and tenant-isolated queries
+- **Multi-tenant workspaces** with per-tenant RBAC (Owner, Admin, Producer, Assistant, Transaction Coordinator) and tenant-isolated queries
 - **Contacts** with cross-channel dedupe, households, activity timeline, import/export
 - **Pipelines** per business line (real estate, mortgage, insurance, investing templates), deals, commission splits
 - **Tasks, notifications, global search**
@@ -32,7 +34,7 @@ npm ci
 
 # 2. Configure env
 cp .env.example .env.local
-#   at minimum set DATABASE_URL, BETTER_AUTH_SECRET, NEXT_PUBLIC_APP_URL
+#   set DATABASE_URL, BETTER_AUTH_SECRET, BETTER_AUTH_URL and NEXT_PUBLIC_APP_URL
 
 # 3. Create the schema
 npx prisma migrate deploy
@@ -40,7 +42,7 @@ npx prisma migrate deploy
 # 4. Run
 npm run dev            # http://localhost:3000
 
-# 5. Production build
+# 5. Stop the dev server before running a production build
 npm run build && npm start
 ```
 
