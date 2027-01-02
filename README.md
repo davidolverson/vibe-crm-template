@@ -6,6 +6,12 @@ It ships as a Next.js app with a marketing landing page, the authenticated CRM, 
 
 A slow job can still be running when the next one starts. The [scheduler](scripts/cron-runner.mjs) skips overlapping runs of the same job within one worker. The [tests](scripts/cron-runner.test.mjs) check this with a simulated request, so you can run `node --test scripts/cron-runner.test.mjs` without a database or service credentials.
 
+## From form submission to follow-up
+
+Start a local workspace at `/sign-up`. Use the seeded form to submit a test lead, then inspect its owner, activity history and pipeline stage. Repeat with the same email to see how duplicate contacts are handled.
+
+[Set up locally](#quick-start) · [See more engineering samples](https://github.com/davidolverson/davidolverson/blob/main/ENGINEERING.md) · [Discuss CRM workflows with MGT](mailto:david@moderngrindtech.com?subject=CRM%20workflows)
+
 ## Features
 
 - **Multi-tenant workspaces** with per-tenant RBAC (Owner, Admin, Producer, Assistant, Transaction Coordinator) and tenant-isolated queries
